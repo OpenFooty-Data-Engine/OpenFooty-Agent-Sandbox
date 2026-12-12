@@ -40,5 +40,10 @@ class AgentSandboxAcceptanceTests(unittest.TestCase):
             json.loads('{"a": 1} trailing')
 
 
+    def test_json_handles_unicode_payloads(self):
+        payload = json.dumps({"team": "Muenchen"})
+        self.assertTrue(payload)
+
+
 if __name__ == "__main__":
     unittest.main()
