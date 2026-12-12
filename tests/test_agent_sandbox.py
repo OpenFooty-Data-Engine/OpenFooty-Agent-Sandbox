@@ -18,14 +18,22 @@ class AgentSandboxAcceptanceTests(unittest.TestCase):
         self.assertEqual(encoded, '{"a": 1, "b": 2}')
 
     def test_nested_sorted_json_stability(self):
-        data = {"z": {"b": 4, "a": 3}, "y": 1}
-        encoded = json.dumps(data, sort_keys=True)
-        self.assertEqual(encoded, '{"y": 1, "z": {"a": 3, "b": 4}}')
-        self.assertEqual(
-            list(json.loads(encoded)["z"]), ["a", "b"],
-            "nested mapping keys must be emitted in sorted order",
+        cases = (
+            ({"z": {"b": 4, "a": 3}, "y": 1}, '{"y": 1, "z": {"a": 3, "b": 4}}'),
+            ({"b": {"d": {"y": 2, "x": 1}, "c": 3}, "a": 0},
+             '{"a": 0, "b": {"c": 3, "d": {"x": 1, "y": 2}}}'),
+            ({"rows": [{"b": 2, "a": 1}, {"d": 4, "c": 3}]},
+             '{"rows": [{"a": 1, "b": 2}, {"c": 3, "d": 4}]}'),
         )
-        self.assertEqual(encoded, json.dumps(data, sort_keys=True))
+        for data, expected in cases:
+            with self.subTest(data=data):
+                encoded = json.dumps(data, sort_keys=True)
+                self.assertEqual(encoded, expected)
+                self.assertEqual(encoded, json.dumps(json.loads(expected), sort_keys=True))
+                self.assertEqual(
+                    list(json.loads(encoded)), sorted(json.loads(encoded)),
+                    "top-level keys must be emitted in sorted order",
+                )
 
 
 if __name__ == "__main__":
