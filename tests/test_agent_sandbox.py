@@ -35,6 +35,10 @@ class AgentSandboxAcceptanceTests(unittest.TestCase):
                     "top-level keys must be emitted in sorted order",
                 )
 
+    def test_json_rejects_trailing_content(self):
+        with self.assertRaises(json.JSONDecodeError):
+            json.loads('{"a": 1} trailing')
+
 
 if __name__ == "__main__":
     unittest.main()
