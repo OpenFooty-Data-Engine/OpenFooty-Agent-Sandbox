@@ -39,6 +39,11 @@ class AgentSandboxAcceptanceTests(unittest.TestCase):
         with self.assertRaises(json.JSONDecodeError):
             json.loads('{"a": 1} trailing')
 
+    def test_json_round_trip_booleans_and_nulls(self):
+        data = {"active": True, "deleted": False, "value": None}
+        encoded = json.dumps(data, sort_keys=True)
+        decoded = json.loads(encoded)
+        self.assertEqual(decoded, data)
 
 if __name__ == "__main__":
     unittest.main()
