@@ -12,6 +12,11 @@ class AgentSandboxAcceptanceTests(unittest.TestCase):
         decoded = json.loads(encoded)
         self.assertEqual(decoded, data)
 
+    def test_json_encoding_is_deterministic(self):
+        data = {"b": 2, "a": 1}
+        encoded = json.dumps(data, sort_keys=True)
+        self.assertEqual(encoded, '{"a": 1, "b": 2}')
+
 
 if __name__ == "__main__":
     unittest.main()
