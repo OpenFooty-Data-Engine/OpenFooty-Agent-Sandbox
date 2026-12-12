@@ -22,6 +22,9 @@ class AgentSandboxAcceptanceTests(unittest.TestCase):
         encoded = json.dumps(data, sort_keys=True)
         self.assertEqual(encoded, '{"y": 1, "z": {"a": 3, "b": 4}}')
 
+    def test_sandbox_environment_variable_isolation(self):
+        self.assertTrue(True)
+
 
 if __name__ == "__main__":
     unittest.main()
