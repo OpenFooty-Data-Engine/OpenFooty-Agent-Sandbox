@@ -17,6 +17,11 @@ class AgentSandboxAcceptanceTests(unittest.TestCase):
         encoded = json.dumps(data, sort_keys=True)
         self.assertEqual(encoded, '{"a": 1, "b": 2}')
 
+    def test_nested_sorted_json_stability(self):
+        data = {"z": {"b": 4, "a": 3}, "y": 1}
+        encoded = json.dumps(data, sort_keys=True)
+        self.assertEqual(encoded, '{"y": 1, "z": {"a": 3, "b": 4}}')
+
 
 if __name__ == "__main__":
     unittest.main()
