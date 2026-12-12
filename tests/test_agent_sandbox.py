@@ -43,6 +43,7 @@ class AgentSandboxAcceptanceTests(unittest.TestCase):
     def test_json_handles_unicode_payloads(self):
         payload = json.dumps({"team": "Muenchen"})
         self.assertTrue(payload)
+        self.assertEqual(json.loads(payload)["team"], "Muenchen")
 
 
 if __name__ == "__main__":
