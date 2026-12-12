@@ -21,9 +21,11 @@ class AgentSandboxAcceptanceTests(unittest.TestCase):
         data = {"z": {"b": 4, "a": 3}, "y": 1}
         encoded = json.dumps(data, sort_keys=True)
         self.assertEqual(encoded, '{"y": 1, "z": {"a": 3, "b": 4}}')
-
-    def test_sandbox_environment_variable_isolation(self):
-        self.assertTrue(True)
+        self.assertEqual(
+            list(json.loads(encoded)["z"]), ["a", "b"],
+            "nested mapping keys must be emitted in sorted order",
+        )
+        self.assertEqual(encoded, json.dumps(data, sort_keys=True))
 
 
 if __name__ == "__main__":
