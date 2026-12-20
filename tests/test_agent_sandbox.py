@@ -45,5 +45,13 @@ class AgentSandboxAcceptanceTests(unittest.TestCase):
         decoded = json.loads(encoded)
         self.assertEqual(decoded, data)
 
+    def test_json_encoding_empty_structures(self):
+        self.assertEqual(json.dumps({}, sort_keys=True), "{}")
+        self.assertEqual(json.dumps([], sort_keys=True), "[]")
+
+    def test_json_encoding_special_float_handling(self):
+        with self.assertRaises(ValueError):
+            json.dumps({"val": float('inf')}, allow_nan=False)
+
 if __name__ == "__main__":
     unittest.main()
