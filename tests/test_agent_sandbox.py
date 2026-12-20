@@ -53,5 +53,9 @@ class AgentSandboxAcceptanceTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             json.dumps({"val": float('inf')}, allow_nan=False)
 
+    def test_json_decoding_non_object_payloads(self):
+        self.assertEqual(json.loads('"hello"'), "hello")
+        self.assertEqual(json.loads('[1, 2, 3]'), [1, 2, 3])
+
 if __name__ == "__main__":
     unittest.main()
